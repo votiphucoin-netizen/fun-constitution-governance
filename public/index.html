@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVO — FUN Constitution Knowledge and Governance System</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="brand">
+    <svg class="crest" viewBox="0 0 100 80" aria-hidden="true">
+      <path d="M10 55 Q2 30 18 18 Q14 38 26 48 Z" fill="#dfe9f7"/>
+      <path d="M90 55 Q98 30 82 18 Q86 38 74 48 Z" fill="#dfe9f7"/>
+      <path d="M28 52 L34 24 L44 40 L50 18 L56 40 L66 24 L72 52 Z" fill="#c9a227" stroke="#8a6d14"/>
+      <circle cx="50" cy="34" r="5" fill="#1d4e9e"/>
+      <rect x="28" y="52" width="44" height="7" rx="3" fill="#c9a227"/>
+    </svg>
+    <div>
+      <div class="ovo">OVO</div>
+      <div class="tagline">One Vision, One Universe — Agent of Wisdom, Vision &amp; Unity</div>
+    </div>
+  </div>
+  <h1>FUN Constitution Knowledge and Governance System</h1>
+  <p class="sub">FUN AI Agent Constitution · FUN Ecosystem – FUN Kingdom – LoveHub</p>
+  <div id="overview" class="overview">Đang tải tổng quan…</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="full" class="active">Toàn văn</button>
+  <button data-tab="articles">Từng điều</button>
+  <button data-tab="ask">Hỏi đáp</button>
+  <button data-tab="guard">Guard</button>
+  <button data-tab="amend">Sửa đổi</button>
+  <button data-tab="audit">Kiểm toán</button>
+  <button data-tab="tests">Kiểm thử</button>
+</nav>
+
+<main>
+  <section id="tab-full" class="panel active">
+    <div class="row"><label>Phiên bản <select id="versionSelect"></select></label>
+    <span id="docHash" class="mono"></span></div>
+    <pre id="fullText" class="doc">Đang tải…</pre>
+  </section>
+
+  <section id="tab-articles" class="panel"><div id="articles">Đang tải…</div></section>
+
+  <section id="tab-ask" class="panel">
+    <p>Hỏi về quản trị/đạo đức: hệ thống truy xuất điều khoản liên quan từ nguyên văn trước, trích nguyên văn, rồi phân biệt 5 loại nội dung. Hiến pháp không quy định thì nói rõ, không bịa.</p>
+    <textarea id="askInput" rows="3" placeholder="Ví dụ: AI phải bảo vệ quyền riêng tư và thông tin cá nhân thế nào?"></textarea>
+    <button class="primary" id="askBtn">Hỏi</button>
+    <div id="askResult"></div>
+  </section>
+
+  <section id="tab-guard" class="panel">
+    <p>Constitution Guard đối chiếu hành động hệ quả với Điều 5, 6, 7 và trả: Cho phép / Cần phê duyệt con người / Chặn, kèm lý do. Mọi lần kiểm tra ghi vào audit log.</p>
+    <label>Mô tả hành động <input id="guardDesc" placeholder="Ví dụ: Chuyển tiền cho đối tác"></label>
+    <label>Loại hành động
+      <select id="guardType">
+        <option value="general">Thông thường</option>
+        <option value="financial">Giao dịch tài chính / chuyển tiền</option>
+        <option value="data_delete">Xóa dữ liệu</option>
+        <option value="data_modify">Sửa dữ liệu</option>
+        <option value="access_change">Thay đổi quyền truy cập</option>
+        <option value="contract">Ký kết</option>
+        <option value="privacy_disclosure">Chia sẻ thông tin cá nhân</option>
+        <option value="constitution_amendment">Sửa đổi Hiến pháp</option>
+      </select></label>
+    <label class="check"><input type="checkbox" id="guardAuthorized"> Đã được cấp quyền phù hợp</label>
+    <label class="check"><input type="checkbox" id="guardApproved"> Đã có phê duyệt/xác nhận của con người có thẩm quyền</label>
+    <button class="primary" id="guardBtn">Kiểm tra Guard</button>
+    <div id="guardResult"></div>
+  </section>
+
+  <section id="tab-amend" class="panel">
+    <p>Đề xuất sửa đổi không thay đổi phiên bản hiện hành. Chỉ khi chủ sở hữu phê duyệt bằng OWNER_TOKEN, đề xuất mới thành phiên bản mới và bản cũ được giữ nguyên.</p>
+    <label>Phiên bản đề xuất (ví dụ 1.1) <input id="amdVersion"></label>
+    <label>Lý do <input id="amdReason"></label>
+    <label>Toàn văn đề xuất <textarea id="amdText" rows="8"></textarea></label>
+    <button class="primary" id="amdBtn">Gửi đề xuất</button>
+    <label>OWNER_TOKEN của chủ sở hữu (chỉ nhập khi phê duyệt/từ chối, không lưu lại)
+      <input id="ownerToken" type="password" autocomplete="off"></label>
+    <div id="amdList"></div>
+  </section>
+
+  <section id="tab-audit" class="panel">
+    <button class="primary" id="auditBtn">Tải lại lịch sử kiểm toán</button>
+    <div id="auditResult"></div>
+  </section>
+
+  <section id="tab-tests" class="panel">
+    <p>Kiểm thử nhanh trên giao diện. Bộ test đầy đủ chạy bằng lệnh <span class="mono">node --test</span>.</p>
+    <button class="primary" id="testsBtn">Chạy kiểm thử</button>
+    <div id="testsResult"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Một Hiến pháp – Nhiều trí tuệ – Cùng một định hướng phụng sự · Learn – Create – Serve – Evolve</p>
+  <p class="limits" id="limitsNote"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

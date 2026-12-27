@@ -1,0 +1,12 @@
+# Dữ liệu chạy thật (audit log, đề xuất sửa đổi, phiên bản mới) — không commit
+runtime/
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+
+# Bí mật — OWNER_TOKEN đặt bằng biến môi trường, không commit
+.env
+.env.*
+
+# Node
+node_modules/
+npm-debug.log*
